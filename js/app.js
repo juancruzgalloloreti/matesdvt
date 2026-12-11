@@ -58,15 +58,20 @@
   }
 
   function csvRowToProduct(row) {
-    // Columnas esperadas: nombre, precio, categoria, imagen, sinStock
+    // Columnas esperadas: nombre, precio, categoria, imagen, sinStock, descuentos
     const imgRaw = (row.imagen || '').trim();
     const img = imgRaw
       ? (imgRaw.startsWith('http') ? imgRaw : `img/productos/${imgRaw}`)
       : undefined;
     const sinStock = ['si', 'sí', '1', 'true', 'yes'].includes((row.sinstock || '').toLowerCase());
+    const descuentoRaw = (row.descuentos || row.descuento || '').trim().replace('%', '').replace(',', '.');
+    const descuento = Math.min(100, Math.max(0, Number(descuentoRaw) || 0));
+    const precio = Number((row.precio || '0').replace(/\D/g, '')) || 0;
     return {
       n: row.nombre || '',
-      p: Number((row.precio || '0').replace(/\D/g, '')) || 0,
+      p: Math.round(precio * (1 - descuento / 100)),
+      precioOriginal: descuento ? precio : undefined,
+      descuento: descuento || undefined,
       cat: row.categoria || 'General',
       img,
       sinStock: sinStock || undefined,
@@ -125,6 +130,10 @@
 
       el.querySelector('.card__name').textContent = p.n;
       el.querySelector('.tag__num').textContent = nf.format(p.p);
+      if (p.descuento) {
+        const tag = el.querySelector('.tag');
+        tag.insertAdjacentHTML('beforebegin', `<p class="card__discount">${p.descuento}% OFF · <s>$${nf.format(p.precioOriginal)}</s></p>`);
+      }
       el.classList.toggle('is-out', !!p.sinStock);
       el.querySelector('.card__badge').hidden = !p.sinStock;
 
@@ -254,7 +263,7 @@
           : `<div class="cart-item__img-placeholder">🧉</div>`}
         <div class="cart-item__info">
           <div class="cart-item__name" title="${p.n}">${p.n}</div>
-          <div class="cart-item__price">$${nf.format(p.p)} c/u</div>
+          <div class="cart-item__price">$${nf.format(p.p)} c/u${p.descuento ? ` (${p.descuento}% OFF)` : ''}</div>
         </div>
         <div class="cart-item__controls">
           <div class="cart-item__qty">

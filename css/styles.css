@@ -267,6 +267,8 @@ main{padding-block:1.5rem 6rem}
   box-shadow:2px 2px 8px rgba(42,82,57,.2);
 }
 .tag__cur{margin-right:.12rem;font-size:.82em;opacity:.85}
+.card__discount{margin-top:auto;color:var(--danger);font-size:.78rem;font-weight:700}
+.card__discount+.tag{margin-top:0}
 .card.is-out .tag{background:radial-gradient(circle at 1.05rem 50%,var(--card) 0 var(--hole),transparent calc(var(--hole) + .5px)),#7b857e;text-decoration:line-through}
 
 /* Botón agregar al carrito */

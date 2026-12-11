@@ -2,6 +2,9 @@
 
 Página estática: no necesita servidor ni instalar nada. Abrí `index.html` para verla.
 
+## Descuentos
+La columna `descuentos` del Google Sheet acepta un porcentaje por producto (por ejemplo, `15` o `15%`). Vacía o `0` significa sin descuento. La página muestra el precio rebajado y el precio original, y usa el precio rebajado en el carrito y el mensaje de WhatsApp.
+
 ## Cambiar precios o productos
 Editá `js/products.js` (cada producto es una línea). Para una foto nueva, ponela en `img/productos/` (mejor en WebP o JPG, de unos 800 px de lado) y escribí su ruta en `img`.
 También ahí podés cambiar el WhatsApp, el Instagram y la fecha de actualización.
