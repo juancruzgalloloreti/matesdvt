@@ -10,13 +10,11 @@
   const cartFab = $('#cart-fab'), cartFabBadge = $('#cart-fab-badge');
   const cartTotal = $('#cart-total'), cartFoot = $('#cart-foot');
   const cartWa = $('#cart-wa'), cartClear = $('#cart-clear');
-  const holidayTools = $('#holiday-tools'), holidayToggle = $('#holiday-toggle');
 
   const nf = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 });
   const norm = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const state = { q: '', cat: 'Todos' };
   const cart = {};
-  const holidayPrefsKey = `matesdvt-navidad-apagada-${new Date().getFullYear()}`;
 
   /* ──────────── Cabecera ──────────── */
   $('#site-name').textContent = SITE.name;
@@ -95,21 +93,7 @@
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const activeWindow = enabled && today < holidayEndDate(config.finnavidad);
-    let hiddenByVisitor = false;
-    try { hiddenByVisitor = localStorage.getItem(holidayPrefsKey) === '1'; } catch (_) {}
-    holidayTools.hidden = !activeWindow;
-
-    const setHoliday = (show) => {
-      document.documentElement.classList.toggle('is-holiday', show);
-      holidayToggle.setAttribute('aria-pressed', String(show));
-      holidayToggle.textContent = show ? 'Apagar decoración navideña' : 'Activar decoración navideña';
-    };
-    setHoliday(activeWindow && !hiddenByVisitor);
-    holidayToggle.addEventListener('click', () => {
-      const show = !document.documentElement.classList.contains('is-holiday');
-      setHoliday(show);
-      try { localStorage.setItem(holidayPrefsKey, show ? '0' : '1'); } catch (_) {}
-    });
+    document.documentElement.classList.toggle('is-holiday', activeWindow);
   }
 
   /* ──────────── Estado de carga ──────────── */

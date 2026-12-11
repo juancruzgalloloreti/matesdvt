@@ -18,4 +18,4 @@ También ahí podés cambiar el WhatsApp, el Instagram y la fecha de actualizaci
 - `fonts/` tipografías incluidas · `img/productos/` fotos · `img/logo.webp` logo · `favicon.png` ícono de la pestaña
 
 ## Decoración navideña
-Las columnas Navidad y FinNavidad controlan el tema temporal desde Sheets. La primera fila de producto debe tener SI o NO en Navidad y una fecha ISO exclusiva en FinNavidad (por ejemplo, 2027-01-01); desde ese día la decoración se apaga sola. El botón del encabezado permite a cada visitante ocultarla o volver a mostrarla en su propio dispositivo. Para el año siguiente, actualizá la fecha límite en la hoja.
+Las columnas Navidad y FinNavidad controlan el tema temporal desde Sheets. La primera fila de producto debe tener SI o NO en Navidad y una fecha ISO exclusiva en FinNavidad (por ejemplo, 2027-01-01); desde ese día la decoración se apaga sola. Para apagarla antes, cambiá Navidad a NO en esa fila. Para el año siguiente, actualizá la fecha límite en la hoja.

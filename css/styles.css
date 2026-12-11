@@ -70,19 +70,13 @@ button,input{font:inherit;color:inherit}
 .top__tagline{margin-top:.4rem;font-size:1rem;color:var(--yerba-soft);font-weight:300;letter-spacing:.02em}
 .top__updated{margin-top:.25rem;font-size:.82rem;color:rgba(201,216,198,.7)}
 .top__garland{display:none}
-.holiday-tools{display:none;position:relative;z-index:1;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem}
-.holiday-tools:not([hidden]){display:flex}
-.holiday-tools__message{color:#f6e7b7;font:400 1rem/1.3 var(--serif);letter-spacing:.02em}
-.holiday-tools__message span{color:#e7bf65;margin-inline:.2rem}
-.holiday-toggle{flex:none;border:1px solid rgba(246,231,183,.55);border-radius:2rem;padding:.48rem .85rem;background:rgba(255,255,255,.1);color:#fff;font-size:.78rem;font-weight:700;cursor:pointer;transition:background var(--transition),color var(--transition)}
-.holiday-toggle:hover{background:#f6e7b7;color:#23432f}
 .is-holiday .top{background:linear-gradient(145deg,#542b2d 0%,#294b37 54%,#315a42 100%);border-bottom:3px solid #c8a84b}
 .is-holiday .top__garland{display:block;position:absolute;z-index:1;top:0;left:0;right:0;height:2.25rem;pointer-events:none;background:radial-gradient(ellipse at 50% -20%,transparent 0 58%,rgba(230,218,174,.72) 59% 60%,transparent 61%)}
 .is-holiday .top__garland span{position:absolute;top:1.25rem;width:.5rem;height:.72rem;border-radius:50% 50% 45% 45%;background:#f1c65d;box-shadow:0 0 .6rem rgba(241,198,93,.75)}
 .is-holiday .top__garland span:nth-child(1){left:6%}.is-holiday .top__garland span:nth-child(2){left:17%;top:1.55rem;background:#d96358}.is-holiday .top__garland span:nth-child(3){left:28%}.is-holiday .top__garland span:nth-child(4){left:39%;top:1.7rem;background:#d96358}.is-holiday .top__garland span:nth-child(5){left:50%}.is-holiday .top__garland span:nth-child(6){left:61%;top:1.7rem;background:#d96358}.is-holiday .top__garland span:nth-child(7){left:72%}.is-holiday .top__garland span:nth-child(8){left:83%;top:1.55rem;background:#d96358}.is-holiday .top__garland span:nth-child(9){left:94%}
 .is-holiday .toolbar{border-bottom:1px solid #d9c795}
 .is-holiday .card{box-shadow:0 4px 16px rgba(104,49,41,.1),0 1px 3px rgba(42,82,57,.08)}
-@media(max-width:520px){.holiday-tools{align-items:flex-start;flex-direction:column;gap:.65rem;margin-top:1rem}.holiday-tools__message{font-size:.92rem}.holiday-toggle{min-height:2.65rem;padding-inline:1rem}.is-holiday .top__garland{height:1.9rem}.is-holiday .top__garland span{top:1.1rem}.is-holiday .top__garland span:nth-child(2),.is-holiday .top__garland span:nth-child(8){top:1.35rem}.is-holiday .top__garland span:nth-child(4),.is-holiday .top__garland span:nth-child(6){top:1.45rem}}
+@media(max-width:520px){.is-holiday .top__garland{height:1.9rem}.is-holiday .top__garland span{top:1.1rem}.is-holiday .top__garland span:nth-child(2),.is-holiday .top__garland span:nth-child(8){top:1.35rem}.is-holiday .top__garland span:nth-child(4),.is-holiday .top__garland span:nth-child(6){top:1.45rem}}
 
 /* ---------- Barra de carrito en header ---------- */
 .cart-fab{
