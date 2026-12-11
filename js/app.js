@@ -10,11 +10,13 @@
   const cartFab = $('#cart-fab'), cartFabBadge = $('#cart-fab-badge');
   const cartTotal = $('#cart-total'), cartFoot = $('#cart-foot');
   const cartWa = $('#cart-wa'), cartClear = $('#cart-clear');
+  const holidayTools = $('#holiday-tools'), holidayToggle = $('#holiday-toggle');
 
   const nf = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 });
   const norm = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const state = { q: '', cat: 'Todos' };
   const cart = {};
+  const holidayPrefsKey = `matesdvt-navidad-apagada-${new Date().getFullYear()}`;
 
   /* ──────────── Cabecera ──────────── */
   $('#site-name').textContent = SITE.name;
@@ -78,6 +80,38 @@
     };
   }
 
+  function holidayEndDate(value) {
+    const raw = (value || SITE.finNavidad || '2027-01-01').trim();
+    const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
+    const parsed = new Date(raw);
+    return Number.isNaN(parsed.getTime()) ? new Date(2027, 0, 1) : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+  }
+
+  function configureHoliday(rows) {
+    const config = rows[0] || {};
+    const flag = (config.navidad || '').trim().toLowerCase();
+    const enabled = flag ? ['si', 'sí', '1', 'true', 'yes'].includes(flag) : SITE.navidad !== false;
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const activeWindow = enabled && today < holidayEndDate(config.finnavidad);
+    let hiddenByVisitor = false;
+    try { hiddenByVisitor = localStorage.getItem(holidayPrefsKey) === '1'; } catch (_) {}
+    holidayTools.hidden = !activeWindow;
+
+    const setHoliday = (show) => {
+      document.documentElement.classList.toggle('is-holiday', show);
+      holidayToggle.setAttribute('aria-pressed', String(show));
+      holidayToggle.textContent = show ? 'Apagar decoración navideña' : 'Activar decoración navideña';
+    };
+    setHoliday(activeWindow && !hiddenByVisitor);
+    holidayToggle.addEventListener('click', () => {
+      const show = !document.documentElement.classList.contains('is-holiday');
+      setHoliday(show);
+      try { localStorage.setItem(holidayPrefsKey, show ? '0' : '1'); } catch (_) {}
+    });
+  }
+
   /* ──────────── Estado de carga ──────────── */
   function showLoading() {
     grid.innerHTML = `
@@ -91,6 +125,7 @@
   ══════════════════════════════════════════════════════════════════ */
   async function init() {
     let products = PRODUCTS;
+    let holidayConfigured = false;
 
     if (SITE.sheetCSV) {
       showLoading();
@@ -101,6 +136,8 @@
         const text = await res.text();
         const rows = parseCSV(text).filter(r => r.nombre && r.precio);
         if (rows.length) {
+          configureHoliday(rows);
+          holidayConfigured = true;
           products = rows.map(csvRowToProduct);
         } else {
           console.warn('El Sheet no devolvió filas válidas, usando productos locales.');
@@ -111,6 +148,8 @@
       }
       hideLoading();
     }
+
+    if (!holidayConfigured) configureHoliday([]);
 
     buildUI(products);
   }

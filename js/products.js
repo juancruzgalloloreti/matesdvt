@@ -5,6 +5,8 @@ const SITE = {
   name: "Lista de precios",
   tagline: "Mates, bombillas y accesorios",
   updated: "",            // Ej.: "octubre 2026". Vacío = no se muestra.
+  navidad: true,           // Valor de respaldo; en Sheets se controla con la columna Navidad.
+  finNavidad: "2027-01-01", // Fecha final exclusiva (ISO). El 1/1 ya aparece sin decoración.
   whatsapp: "5491158266373",  // Con código de país, sin + ni espacios.
   instagram: "matesdvt",      // Usuario de Instagram, sin @.
 
