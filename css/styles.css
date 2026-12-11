@@ -85,16 +85,15 @@ button,input{font:inherit;color:inherit}
 .holiday-banner__copy{display:grid;gap:.08rem}
 .holiday-banner__copy strong{color:#f4dda1;font:400 1.15rem/1.1 var(--serif);letter-spacing:.025em}
 .holiday-banner__copy span{color:rgba(250,248,235,.86);font-size:.78rem;letter-spacing:.015em}
-.is-holiday .top__garland{display:flex;position:relative;z-index:1;height:2.2rem;margin-top:.55rem;justify-content:space-between;padding-inline:4%;pointer-events:none}
-.is-holiday .top__garland::before{content:"";position:absolute;left:4%;right:4%;top:.45rem;height:1.05rem;border-bottom:1px solid rgba(232,213,159,.75);border-radius:0 0 50% 50%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-.is-holiday .top__garland span{position:relative;z-index:1;top:.28rem;width:.65rem;height:.78rem;border-radius:48% 48% 45% 45%;background:#f5cf68;box-shadow:0 0 .8rem rgba(245,207,104,.65),inset 0 1px 2px rgba(255,255,255,.85)}
+.is-holiday .top__garland{display:flex;position:relative;z-index:1;height:1.8rem;margin-top:.55rem;justify-content:space-between;padding-inline:4%;pointer-events:none}
+.is-holiday .top__garland::before{content:"";position:absolute;left:4%;right:4%;top:.62rem;height:1px;background:rgba(232,213,159,.8);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.is-holiday .top__garland span{position:relative;z-index:1;top:.73rem;width:.58rem;height:.7rem;border-radius:48% 48% 45% 45%;background:#f5cf68;box-shadow:0 0 .65rem rgba(245,207,104,.5),inset 0 1px 2px rgba(255,255,255,.85)}
+.is-holiday .top__garland span::before{content:"";position:absolute;left:50%;top:-.2rem;width:1px;height:.22rem;background:rgba(232,213,159,.9);transform:translateX(-50%)}
 .is-holiday .top__garland span:nth-child(3n){background:#d96358;box-shadow:0 0 .7rem rgba(217,99,88,.55),inset 0 1px 2px rgba(255,255,255,.7)}
-.is-holiday .top__garland span:nth-child(2n){top:.72rem}
-.is-holiday .top__garland span:nth-child(3n + 1){top:1.03rem}
 .is-holiday .toolbar{border-bottom:1px solid #d9c795;background:linear-gradient(180deg,#f8f2e3 0%,var(--paper) 100%)}
 .is-holiday .chip[aria-pressed="true"]{background:#9a3f3e;border-color:#9a3f3e}
 .is-holiday .card{border-color:#e1d7bd;box-shadow:0 5px 17px rgba(104,49,41,.1),0 1px 3px rgba(42,82,57,.08)}
-@media(max-width:520px){.is-holiday .holiday-banner{gap:.55rem;margin-top:.9rem;padding:.5rem .8rem}.holiday-banner__icon{font-size:1.2rem}.holiday-banner__copy strong{font-size:1.03rem}.holiday-banner__copy span{font-size:.7rem}.is-holiday .top__garland{height:1.8rem;margin-top:.3rem}.is-holiday .top__garland span{width:.55rem;height:.67rem;top:.25rem}.is-holiday .top__garland span:nth-child(2n){top:.58rem}.is-holiday .top__garland span:nth-child(3n + 1){top:.85rem}}
+@media(max-width:520px){.is-holiday .holiday-banner{gap:.55rem;margin-top:.9rem;padding:.5rem .8rem}.holiday-banner__icon{font-size:1.2rem}.holiday-banner__copy strong{font-size:1.03rem}.holiday-banner__copy span{font-size:.7rem}.is-holiday .top__garland{height:1.65rem;margin-top:.3rem}.is-holiday .top__garland span{width:.52rem;height:.64rem;top:.72rem}.is-holiday .top__garland::before{top:.61rem}.is-holiday .top__garland span::before{top:-.18rem;height:.2rem}}
 
 /* ---------- Barra de carrito en header ---------- */
 .cart-fab{
